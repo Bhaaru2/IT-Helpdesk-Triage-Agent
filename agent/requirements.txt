@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+supabase
+langchain
+langchain-ollama
+langchain-core
+python-dotenv
