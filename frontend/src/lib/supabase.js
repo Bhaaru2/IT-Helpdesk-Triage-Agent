@@ -103,6 +103,10 @@ export function loadAuthSession() {
   }
 }
 
+export function getStoredAccessToken() {
+  return loadAuthSession()?.access_token || null;
+}
+
 export function readAuthCallbackFromUrl() {
   const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
   if (params.get("error")) {

@@ -1,12 +1,18 @@
+import { getStoredAccessToken } from "./supabase";
+
 const API_BASE_URL = "http://127.0.0.1:8000";
 
 async function request(path, options = {}) {
+  const accessToken = getStoredAccessToken();
+  const headers = {
+    "Content-Type": "application/json",
+    ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+    ...(options.headers || {}),
+  };
+
   const response = await fetch(`${API_BASE_URL}${path}`, {
     ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...(options.headers || {}),
-    },
+    headers,
   });
 
   const data = await response.json().catch(() => ({}));
@@ -23,8 +29,8 @@ export function listTickets() {
   return request("/tickets");
 }
 
-export function listUserTickets(raisedBy) {
-  return request(`/tickets?raised_by=${encodeURIComponent(raisedBy)}`);
+export function listUserTickets() {
+  return request("/tickets");
 }
 
 export function getTicketDetails(ticketId) {

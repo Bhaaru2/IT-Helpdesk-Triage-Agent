@@ -57,7 +57,7 @@ export default function App() {
     try {
       const data =
         profile?.role === "user"
-          ? await listUserTickets(profile.id)
+          ? await listUserTickets()
           : await listTickets();
 
       setTickets(data.tickets);
@@ -276,10 +276,7 @@ export default function App() {
   async function handleCreateTicket(payload) {
     setIsCreating(true);
     try {
-      const data = await createTicket({
-        ...payload,
-        raised_by: profile.id,
-      });
+      const data = await createTicket(payload);
       if (data.triage_error) {
         setMessage(
           `Created ${data.ticket.ticket_number}, but automatic triage needs attention: ${data.triage_error}`,

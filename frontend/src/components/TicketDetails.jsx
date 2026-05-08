@@ -28,7 +28,6 @@ export default function TicketDetails({
     event.preventDefault();
     await onSubmitReply({
       ticket_id: ticket.id,
-      replied_by: currentProfile.id,
       reply_text: replyText,
     });
   }
